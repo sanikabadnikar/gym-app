@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymFit - Solo Fitness Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Confetti Canvas overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <div id="app-layout">
+    
+    <!-- Sidebar Navigation (Desktop) -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <!-- SVG Kettlebell Icon -->
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2a5 5 0 0 0-5 5v1.2C5.3 9.4 4 11.5 4 14a8 8 0 0 0 16 0c0-2.5-1.3-4.6-3-5.8V7a5 5 0 0 0-5-5zm3 5H9V7a3 3 0 0 1 6 0v0zm1 7a4 4 0 0 1-8 0v-2h8v2z"/>
+          </svg>
+        </div>
+        <span class="logo-text">GymFit</span>
+      </div>
+      
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item active" data-tab="dashboard">
+            <button>
+              <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item" data-tab="library">
+            <button>
+              <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg>
+              <span>Workout Library</span>
+            </button>
+          </li>
+          <li class="nav-item" data-tab="active-workout">
+            <button>
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>Active Workout</span>
+            </button>
+          </li>
+          <li class="nav-item" data-tab="progress">
+            <button>
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+              <span>Progress & Charts</span>
+            </button>
+          </li>
+          <li class="nav-item" data-tab="profile">
+            <button>
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              <span>My Profile</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Mini Profile -->
+      <div class="sidebar-profile">
+        <div class="profile-avatar" id="sidebar-avatar-letter">A</div>
+        <div class="profile-info">
+          <span class="profile-name" id="sidebar-profile-name">Athlete</span>
+          <span class="profile-streak" id="sidebar-profile-streak">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:12px;height:12px;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <span id="sidebar-streak-num">0</span> Day Streak
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Nav Bar (Bottom Navigation) -->
+    <nav class="mobile-nav-bar">
+      <ul class="mobile-nav-menu">
+        <li class="mobile-nav-item active" data-tab="dashboard">
+          <button>
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+          </button>
+        </li>
+        <li class="mobile-nav-item" data-tab="library">
+          <button>
+            <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg>
+            <span>Library</span>
+          </button>
+        </li>
+        <li class="mobile-nav-item" data-tab="active-workout">
+          <button>
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span>Workout</span>
+          </button>
+        </li>
+        <li class="mobile-nav-item" data-tab="progress">
+          <button>
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+            <span>Progress</span>
+          </button>
+        </li>
+        <li class="mobile-nav-item" data-tab="profile">
+          <button>
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <span>Profile</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content Panel Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Top header bar for global stats -->
+      <header class="app-header">
+        <div class="header-title">
+          <h1 id="header-page-title">Dashboard</h1>
+        </div>
+        
+        <div class="header-stats">
+          <div class="quick-stat steps-stat">
+            <svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+            <span id="header-steps-logged">0</span> / <span id="header-steps-goal">10,000</span> <span>Steps</span>
+          </div>
+          <div class="quick-stat streak-stat">
+            <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <span id="header-streak-num">0</span> <span>Days</span>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Main Content Container -->
+      <main class="content-container">
+
+        <!-- 1. DASHBOARD TAB PANEL -->
+        <section id="dashboard" class="tab-panel active">
+          
+          <div class="dashboard-grid">
+            
+            <!-- Daily routine spotlight -->
+            <div class="glass-card hero-workout-card">
+              <span class="hero-tag" id="dash-today-tag">Today's Routine</span>
+              <div class="hero-body">
+                <h2 class="hero-title" id="dash-workout-title">Legs & Core Spark</h2>
+                <div class="hero-subtitle">
+                  <span id="dash-workout-exercises">
+                    <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg>
+                    5 Exercises
+                  </span>
+                  <span id="dash-workout-duration">
+                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    45 Mins
+                  </span>
+                </div>
+                <button class="btn btn-primary" id="btn-start-today-workout">
+                  <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;"><path d="M8 5v14l11-7z"/></svg>
+                  Start Workout
+                </button>
+              </div>
+            </div>
+            
+            <!-- Circular Steps tracker gauge -->
+            <div class="glass-card steps-widget">
+              <h3 class="steps-title">Steps Tracker</h3>
+              <div class="progress-gauge-container">
+                <svg class="progress-ring" width="160" height="160">
+                  <circle stroke="rgba(255,255,255,0.03)" stroke-width="8" fill="transparent" r="70" cx="80" cy="80"/>
+                  <circle class="progress-ring-circle" id="steps-progress-circle" stroke="url(#stepsColorGrad)" stroke-width="10" stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"/>
+                  
+                  <defs>
+                    <linearGradient id="stepsColorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#00f2fe"/>
+                      <stop offset="100%" stop-color="#4facfe"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                
+                <div class="gauge-center-text">
+                  <span class="gauge-value" id="dash-steps-value">0</span>
+                  <span class="gauge-label">Steps</span>
+                </div>
+              </div>
+              
+              <div class="steps-log-input-group">
+                <input type="number" id="input-steps-add" class="steps-log-input" placeholder="Add steps (e.g. 1500)">
+                <button class="btn-add-steps" id="btn-add-steps-submit">Add</button>
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- Bottom quick stats dashboard list -->
+          <div class="dashboard-stats-row">
+            <div class="glass-card stat-box">
+              <div class="stat-box-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg>
+              </div>
+              <div class="stat-box-details">
+                <span class="stat-box-num" id="dash-stat-workouts">0</span>
+                <span class="stat-box-lbl">Workouts Finished</span>
+              </div>
+            </div>
+            <div class="glass-card stat-box">
+              <div class="stat-box-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+              </div>
+              <div class="stat-box-details">
+                <span class="stat-box-num" id="dash-stat-reps">0</span>
+                <span class="stat-box-lbl">Total Reps Logged</span>
+              </div>
+            </div>
+            <div class="glass-card stat-box">
+              <div class="stat-box-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.48 2 12s4.47 10 10 10 10-4.48 10-10S17.53 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.59-13L12 11.59 8.41 8 7 9.41l5 5 5-5z"/></svg>
+              </div>
+              <div class="stat-box-details">
+                <span class="stat-box-num" id="dash-stat-calories">0</span>
+                <span class="stat-box-lbl">Simulated Energy (kCal)</span>
+              </div>
+            </div>
+          </div>
+          
+        </section>
+
+        <!-- 2. WORKOUT LIBRARY TAB PANEL -->
+        <section id="library" class="tab-panel">
+          <div class="library-header">
+            <h2>Weekly Routine Templates</h2>
+          </div>
+          <div class="workout-cards-grid" id="library-cards-container">
+            <!-- Dynamic Injection of Workout Cards via JS -->
+          </div>
+        </section>
+
+        <!-- 3. ACTIVE WORKOUT TAB PANEL -->
+        <section id="active-workout" class="tab-panel">
+          
+          <!-- State 1: Active Workout Session Running -->
+          <div id="workout-session-active-state" class="workout-session-container">
+            
+            <!-- Left Panel: Video demo screen & guidelines -->
+            <div class="glass-card video-demo-card">
+              <div class="video-container-frame">
+                <!-- Fallback premium vector looping explanation -->
+                <div class="visual-loop-overlay" id="video-visual-overlay">
+                  <div class="visual-loop-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm-2 14.5l6-4.5-6-4.5v9z"/>
+                    </svg>
+                  </div>
+                  <span id="visual-loop-placeholder-text">Click play to watch video demo</span>
+                </div>
+                <!-- YouTube/Iframe Player element -->
+                <iframe class="video-frame-iframe" id="workout-iframe-player" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              
+              <div class="video-controls-row">
+                <div class="video-source-selector">
+                  <button class="video-source-tab active" id="btn-show-visual-loop">Interactive Guide</button>
+                  <button class="video-source-tab" id="btn-show-youtube-demo">Video Demo</button>
+                </div>
+                
+                <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;" id="current-exercise-difficulty">Medium</span>
+              </div>
+              
+              <div class="exercise-details-content">
+                <div class="exercise-details-title-row">
+                  <h3 class="exercise-details-title" id="current-exercise-name">Squat Prep</h3>
+                  <span class="exercise-details-muscle" id="current-exercise-target">Quads & Core</span>
+                </div>
+                <p class="exercise-instructions" id="current-exercise-instructions">Keep chest proud, descend until thighs are parallel to ground, and drive back up through heels.</p>
+              </div>
+            </div>
+            
+            <!-- Right Panel: Set Logger and Rest Timer -->
+            <div class="glass-card tracker-logger-card">
+              
+              <!-- Session overall progress -->
+              <div class="workout-progress-bar-container">
+                <div class="workout-progress-labels">
+                  <span id="active-workout-overall-title">Legs & Core Tracker</span>
+                  <span id="active-workout-percent-text">0% Done</span>
+                </div>
+                <div class="workout-progress-bar">
+                  <div class="workout-progress-fill" id="active-workout-progress-fill"></div>
+                </div>
+              </div>
+              
+              <!-- Exercise Index navigation bar -->
+              <div class="exercise-nav-bar">
+                <button class="nav-arr-btn" id="btn-active-exercise-prev">
+                  <svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>
+                </button>
+                <span class="exercise-count-lbl" id="active-exercise-count-display">Exercise 1 of 5</span>
+                <button class="nav-arr-btn" id="btn-active-exercise-next">
+                  <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                </button>
+              </div>
+              
+              <!-- Logging Interactive Matrix -->
+              <div>
+                <div class="logger-header-row">
+                  <div class="logger-row-item">Set</div>
+                  <div class="logger-row-item">Target</div>
+                  <div class="logger-row-item">Weight (kg)</div>
+                  <div class="logger-row-item">Done</div>
+                </div>
+                
+                <div class="logger-sets-list" id="active-sets-log-rows-container">
+                  <!-- Dynamic set logs inserted here via JS -->
+                </div>
+              </div>
+              
+              <!-- Intelligent Rest Timer Box -->
+              <div class="rest-timer-box" id="active-session-rest-timer">
+                <div class="timer-details">
+                  <div class="timer-bell-icon" id="timer-bell-element">
+                    <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                  </div>
+                  <div class="timer-text-container">
+                    <span class="timer-label" id="rest-timer-label">Next Set Rest Timer</span>
+                    <span class="timer-clock" id="rest-timer-clock">00:00</span>
+                  </div>
+                </div>
+                <div class="timer-controls-buttons">
+                  <button class="timer-ctrl-btn" id="btn-timer-skip">Skip</button>
+                  <button class="timer-ctrl-btn" id="btn-timer-add30">+30s</button>
+                </div>
+              </div>
+              
+              <!-- Action Button Row -->
+              <div style="display: flex; gap: 1rem; margin-top: auto;">
+                <button class="btn btn-secondary" style="flex:1;" id="btn-cancel-workout">Abort</button>
+                <button class="btn btn-primary" style="flex:2;" id="btn-finish-workout">Finish Workout</button>
+              </div>
+              
+            </div>
+            
+          </div>
+          
+          <!-- State 2: Workout Completed Screen -->
+          <div id="workout-session-completed-state" style="display:none; width: 100%;">
+            <div class="glass-card workout-finished-card">
+              <div class="finished-medal-glow">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+              </div>
+              <h2 class="finished-title">Workout Completed!</h2>
+              <p class="finished-message" id="workout-completed-encouragement">Stunning effort! You logged all your sets and kept your consistency streak burning bright.</p>
+              
+              <div class="finished-stats-badges">
+                <div class="finished-stat-pill">
+                  <span class="finished-stat-val" id="completed-stat-duration">45m</span>
+                  <span class="finished-stat-lbl">Duration</span>
+                </div>
+                <div class="finished-stat-pill">
+                  <span class="finished-stat-val" id="completed-stat-exercises">5</span>
+                  <span class="finished-stat-lbl">Exercises</span>
+                </div>
+                <div class="finished-stat-pill">
+                  <span class="finished-stat-val" id="completed-stat-volume">1,200</span>
+                  <span class="finished-stat-lbl">Est. Reps</span>
+                </div>
+              </div>
+              
+              <button class="btn btn-primary" style="width: 100%;" id="btn-return-dashboard">Back to Dashboard</button>
+            </div>
+          </div>
+          
+          <!-- State 3: Empty State (No Active Workout Selected) -->
+          <div id="workout-session-empty-state" class="glass-card" style="display:none; text-align:center; padding:4rem 2rem;">
+            <svg viewBox="0 0 24 24" style="width: 64px; height: 64px; fill: var(--text-muted); margin-bottom: 1.5rem;"><path d="M8 5v14l11-7z"/></svg>
+            <h2 style="font-family:var(--font-display); margin-bottom:0.5rem;">No Active Session</h2>
+            <p style="color:var(--text-secondary); margin-bottom:2rem; max-width: 400px; margin-left:auto; margin-right:auto;">Choose a routine from the workout library or launch today's spotlight routine to track your sets, view demos, and log details.</p>
+            <button class="btn btn-primary" id="btn-empty-goto-library">Browse Workout Library</button>
+          </div>
+          
+        </section>
+
+        <!-- 4. PROGRESS & ANALYTICS TAB PANEL -->
+        <section id="progress" class="tab-panel">
+          
+          <!-- SVGs charts row -->
+          <div class="analytics-grid">
+            
+            <!-- Chart 1: Workout Volume Performance Trend -->
+            <div class="glass-card">
+              <h3 class="analytics-card-title">Completed Workouts Trend</h3>
+              <div class="chart-canvas-container" id="trend-chart-container">
+                <!-- Custom Dynamic Responsive SVG will be loaded here by JavaScript -->
+              </div>
+            </div>
+            
+            <!-- Chart 2: Daily Steps Bar Chart -->
+            <div class="glass-card">
+              <h3 class="analytics-card-title">Daily Steps History</h3>
+              <div class="chart-canvas-container" id="steps-chart-container">
+                <!-- Custom Dynamic Responsive SVG will be loaded here by JavaScript -->
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- Workout History Logs Card -->
+          <div class="glass-card" style="margin-top: 1.75rem;">
+            <div class="history-logs-header">
+              <h3>Workout History Log</h3>
+              <button class="btn-clear-history" id="btn-clear-history-logs">Clear All Logs</button>
+            </div>
+            
+            <div class="history-items-scroller" id="history-items-scroller-container">
+              <!-- Dynamically mapped completed history records go here -->
+            </div>
+          </div>
+          
+        </section>
+
+        <!-- 5. USER PROFILE TAB PANEL -->
+        <section id="profile" class="tab-panel">
+          
+          <div class="glass-card profile-card-layout">
+            
+            <!-- Left profile stats summary display -->
+            <div class="profile-avatar-large-panel">
+              <div class="profile-avatar-giant" id="profile-avatar-giant-letter">A</div>
+              <h3 class="profile-avatar-name" id="profile-display-name">Athlete Name</h3>
+              <span class="profile-avatar-tier" id="profile-streak-badge">Level 1 Solo Trainer</span>
+            </div>
+            
+            <!-- Right inputs fields settings form -->
+            <div class="profile-settings-form">
+              <div class="form-group-row">
+                <div class="form-field-group">
+                  <label class="form-field-lbl" for="profile-name-input">Trainer Alias</label>
+                  <input type="text" id="profile-name-input" class="form-field-input" value="Athlete">
+                </div>
+                <div class="form-field-group">
+                  <label class="form-field-lbl" for="profile-goal-steps">Daily Steps Goal</label>
+                  <input type="number" id="profile-goal-steps" class="form-field-input" value="10000">
+                </div>
+              </div>
+              
+              <div class="form-group-row">
+                <div class="form-field-group">
+                  <label class="form-field-lbl" for="profile-gender-select">Main Fitness Target</label>
+                  <select id="profile-fitness-target" class="form-field-select">
+                    <option value="Hypertrophy (Muscle Gain)">Hypertrophy (Muscle Gain)</option>
+                    <option value="Fat Loss & Definition">Fat Loss & Definition</option>
+                    <option value="Strength & Endurance">Strength & Endurance</option>
+                    <option value="General Health & Conditioning">General Health & Conditioning</option>
+                  </select>
+                </div>
+                <div class="form-field-group">
+                  <label class="form-field-lbl" for="profile-workout-count-goal">Weekly Workouts Target</label>
+                  <input type="number" id="profile-workout-count-goal" class="form-field-input" value="4">
+                </div>
+              </div>
+              
+              <button class="btn btn-primary" style="align-self: flex-end; margin-top: 1rem;" id="btn-save-profile-settings">
+                Save Profile
+              </button>
+            </div>
+            
+          </div>
+          
+          <!-- Badges / Achievements Panel -->
+          <div class="glass-card" style="margin-top: 1.75rem;">
+            <h3 class="badges-container-title">Milestone Achievements</h3>
+            
+            <div class="badges-grid-list">
+              <!-- Achievement Badge 1 -->
+              <div class="badge-item-box" id="badge-streak-1">
+                <div class="badge-art-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </div>
+                <span class="badge-name-lbl">Spark Starter</span>
+                <span class="badge-desc-lbl">Complete any workout routine</span>
+              </div>
+              
+              <!-- Achievement Badge 2 -->
+              <div class="badge-item-box" id="badge-streak-3">
+                <div class="badge-art-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 2c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                </div>
+                <span class="badge-name-lbl">Rookie Logger</span>
+                <span class="badge-desc-lbl">Log 3 workouts in total</span>
+              </div>
+              
+              <!-- Achievement Badge 3 -->
+              <div class="badge-item-box" id="badge-streak-5">
+                <div class="badge-art-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </div>
+                <span class="badge-name-lbl">Iron Consistency</span>
+                <span class="badge-desc-lbl">Reach a 3-day active streak</span>
+              </div>
+              
+              <!-- Achievement Badge 4 -->
+              <div class="badge-item-box" id="badge-step-10k">
+                <div class="badge-art-icon">
+                  <svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+                </div>
+                <span class="badge-name-lbl">Apex Walker</span>
+                <span class="badge-desc-lbl">Hit 10k steps in a single day</span>
+              </div>
+            </div>
+            
+          </div>
+          
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- Main JavaScript bundle -->
+  <script src="app.js"></script>
+</body>
+</html>
